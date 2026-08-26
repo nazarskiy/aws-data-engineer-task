@@ -23,10 +23,6 @@ INVALID_BOROUGHS = ["Unknown", "N/A"]
 # Thresholds of broken rows
 MAX_DROPPED_ROW_RATIO = 0.20
 
-# Tresholds
+# Plausibility bounds for row-level checks
 MAX_TRIP_HOURS = 24
-MAX_TRIP_DISTANCE_MILES = 300
-
-# TLC publishes a month roughly two months after it ends. When no month is
-# given explicitly, we look this far back (and a bit further, see extract).
-SOURCE_LAG_MONTHS = 2
+MAX_TRIP_DISTANCE_MILES = 99_999

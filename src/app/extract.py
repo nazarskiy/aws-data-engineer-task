@@ -1,9 +1,7 @@
 """Download source files (with a local cache) and open them as Polars LazyFrames."""
 
 import logging
-import urllib.error
 import urllib.request
-from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -18,24 +16,8 @@ def month_shift(year: int, month: int, months: int) -> tuple[int, int]:
     return idx // 12, idx % 12 + 1
 
 
-def candidate_months(today: date) -> list[tuple[int, int]]:
-    """Months worth trying when none is given, newest first."""
-    lags = range(config.SOURCE_LAG_MONTHS, config.SOURCE_LAG_MONTHS + 3)
-    return [month_shift(today.year, today.month, -lag) for lag in lags]
-
-
 def trips_url(year: int, month: int) -> str:
     return config.TRIPS_URL_TEMPLATE.format(year=year, month=month)
-
-
-def source_available(year: int, month: int) -> bool:
-    """HEAD request; CloudFront answers 403 for months not published yet."""
-    request = urllib.request.Request(trips_url(year, month), method="HEAD")
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.status == 200
-    except (urllib.error.HTTPError, urllib.error.URLError):
-        return False
 
 
 def download(url: str, dest: Path, force: bool = False) -> Path:
